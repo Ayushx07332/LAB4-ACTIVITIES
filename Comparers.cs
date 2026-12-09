@@ -24,10 +24,20 @@ public class TierComparer : IComparer<Player>
 {
     public int Compare(Player a, Player b)
     {
-        return 0;   // TODO (Task 2)
+        int tierA = Array.IndexOf(Player.TierOrder, a.Tier);
+        int tierB = Array.IndexOf(Player.TierOrder, b.Tier);
+
+        int result = tierA.CompareTo(tierB); // Platinum (0) before Bronze (3)
+        if (result != 0)
+            return result;
+
+        result = b.Points.CompareTo(a.Points); // Highest points first
+        if (result != 0)
+            return result;
+
+        return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase); // Name A-Z
     }
 }
-
 /// <summary>
 /// Most recent LastMatch first. Same date: name A to Z.
 /// </summary>
@@ -35,6 +45,10 @@ public class DateComparer : IComparer<Player>
 {
     public int Compare(Player a, Player b)
     {
-        return 0;   // TODO (Task 2)
+        int result = b.LastMatch.CompareTo(a.LastMatch); // Newest date first
+        if (result != 0)
+            return result;
+
+        return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase); // Name A-Z
     }
 }
