@@ -120,7 +120,16 @@ public class Leaderboard
     /// </summary>
     public List<Player> SearchByPartialName(string text)
     {
-        return new List<Player>();   // TODO (Task 5)
+        List<Player> result = new List<Player>();
+        foreach (Player p in players)
+        {
+            if (p.Name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                result.Add(p);
+            }
+        }
+        result.Sort();
+        return result;
     }
 
     /// <summary>
@@ -128,7 +137,16 @@ public class Leaderboard
     /// </summary>
     public List<Player> FilterByDateRange(DateTime from, DateTime to)
     {
-        return new List<Player>();   // TODO (Task 5)
+        List<Player> result = new List<Player>();
+        foreach (Player p in players)
+        {
+            if (p.LastMatch.Date >= from.Date && p.LastMatch.Date <= to.Date)
+            {
+                result.Add(p);
+            }
+        }
+        result.Sort(new DateComparer());
+        return result;
     }
 
     // ------------------------------------------------------------ Filters (complete)
